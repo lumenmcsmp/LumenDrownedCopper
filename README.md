@@ -24,4 +24,7 @@ Mod id is now `lumendrownedcopper`. On first start, an existing `config/drownedc
 
 Requires Fabric API, Minecraft 26.3, Java 25.
 
+## Tests
+`./gradlew test` (config and table vs. vanilla) and `./gradlew runServerTest` (headless dedicated server on port 25856).
+
 Report issues: https://github.com/lumenmcsmp/LumenDrownedCopper/issues

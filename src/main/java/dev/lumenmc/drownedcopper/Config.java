@@ -42,22 +42,24 @@ public final class Config {
     /**
      * The vanilla {@code entities/drowned} loot table (rotten flesh pool unchanged, copper pool still needs
      * killed_by_player), with the copper numbers taken from this config.
+     * Uses the 26.3 format ({@code modifier}, {@code condition}, {@code type}); the codec silently ignores unknown
+     * keys, so a wrong name here means "no condition", not an error.
      */
     public JsonObject lootTableJson() {
+        String count = amount == 1 ? "" : ",\"modifier\":[{\"type\":\"minecraft:set_count\",\"count\":" + amount + "}]";
         String json = """
             {"type":"minecraft:entity","random_sequence":"minecraft:entities/drowned","pools":[
-              {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:rotten_flesh","functions":[
-                {"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":0,"max":2}},
-                {"function":"minecraft:enchanted_count_increase","enchantment":"minecraft:looting","count":{"type":"minecraft:uniform","min":0.0,"max":1.0}}]}]},
-              {"rolls":1,"conditions":[
-                {"condition":"minecraft:killed_by_player"},
-                {"condition":"minecraft:random_chance_with_enchanted_bonus","enchantment":"minecraft:looting",
+              {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:rotten_flesh","modifier":[
+                {"type":"minecraft:set_count","count":{"type":"minecraft:uniform","min":0,"max":2}},
+                {"type":"minecraft:enchanted_count_increase","enchantment":"minecraft:looting","count":{"type":"minecraft:uniform","min":0.0,"max":1.0}}]}]},
+              {"rolls":1,"condition":{"type":"minecraft:all_of","terms":[
+                {"type":"minecraft:killed_by_player"},
+                {"type":"minecraft:random_chance_with_enchanted_bonus","enchantment":"minecraft:looting",
                  "unenchanted_chance":%s,
-                 "enchanted_chance":{"type":"minecraft:linear","base":%s,"per_level_above_first":%s}}],
-               "entries":[{"type":"minecraft:item","name":"minecraft:copper_ingot","functions":[
-                {"function":"minecraft:set_count","count":%d}]}]}
+                 "enchanted_chance":{"type":"minecraft:linear","base":%s,"per_level_above_first":%s}}]},
+               "entries":[{"type":"minecraft:item","name":"minecraft:copper_ingot"%s}]}
             ]}
-            """.formatted(num(baseChance), num(chanceAt(1)), num(lootingBonusPerLevel), amount);
+            """.formatted(num(baseChance), num(chanceAt(1)), num(lootingBonusPerLevel), count);
         return JsonParser.parseString(json).getAsJsonObject();
     }
 

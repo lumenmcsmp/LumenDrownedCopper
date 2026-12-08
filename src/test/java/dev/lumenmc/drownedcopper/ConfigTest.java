@@ -33,6 +33,16 @@ class ConfigTest {
         assertEquals(2, t.getAsJsonArray("pools").size());
     }
 
+    /** With vanilla numbers the table must be exactly the one shipped in the Minecraft jar (catches format drift). */
+    @Test void vanillaNumbersGiveTheVanillaTable() throws Exception {
+        try (var in = getClass().getResourceAsStream("/data/minecraft/loot_table/entities/drowned.json")) {
+            assertNotNull(in);
+            var vanilla = com.google.gson.JsonParser.parseString(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+            Config c = Config.parse("{\"baseChance\":0.11,\"lootingBonusPerLevel\":0.02,\"amount\":1}");
+            assertEquals(vanilla, c.lootTableJson());
+        }
+    }
+
     @Test void malformedThrows() {
         assertThrows(RuntimeException.class, () -> Config.parse("{baseChance:"));
     }

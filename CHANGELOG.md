@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+- Fixed (important): the replacement loot table used the old format, which 26.3 silently ignores. Every drowned death dropped 1 copper ingot (player or not, farms included), rotten flesh was always 1, and `baseChance`, Looting and `amount` had no effect.
+- Fixed: `reload` reported success when the config file could not be read.
+
 ## 1.1.0
 - Renamed from DrownedCopper to LumenDrownedCopper. Mod id `lumendrownedcopper`, package `dev.lumenmc.drownedcopper`, jar `lumendrownedcopper-<ver>+26.3.jar`.
 - Config moved to `config/lumendrownedcopper.json`; the old `config/drownedcopper.json` is copied once on first start (not deleted).

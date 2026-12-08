@@ -52,7 +52,13 @@ public final class LumenDrownedCopper implements ModInitializer {
                 { for (String name : new String[]{"lumendrownedcopper", "drownedcopper"}) dispatcher.register(Commands.literal(name)
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("reload").executes(ctx -> {
-                            config = Config.load(file, config);
+                            Config previous = config;
+                            config = Config.load(file, previous);
+                            if (config == previous) {
+                                ctx.getSource().sendFailure(Component.literal(
+                                        "LumenDrownedCopper: could not read the config (see log), keeping the previous settings"));
+                                return 0;
+                            }
                             ctx.getSource().sendSuccess(() -> Component.literal(
                                     "LumenDrownedCopper: " + config.baseChance * 100 + "% base, +" + config.lootingBonusPerLevel * 100
                                             + "% per Looting level. Run /reload to apply."), true);

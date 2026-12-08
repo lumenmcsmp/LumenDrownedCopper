@@ -21,6 +21,49 @@ dependencies {
 
 tasks.test { useJUnitPlatform() }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "lumendrownedcopper-gametest"
+        enableGameTests = false
+        enableClientGameTests = false
+        eula = true
+        clearRunDirectory = true
+    }
+}
+
+loom {
+    runs {
+        create("serverTest") {
+            server()
+            name = "Server test"
+            runDir = "build/servertest-run"
+            source(sourceSets["gametest"])
+            property("lumendrownedcopper.servertest", "true")
+            ideConfigGenerated(false)
+        }
+    }
+}
+
+// Headless dedicated-server test: real tick loop, exits non-zero on failure.
+tasks.register("prepareServerTest") {
+    val dir = layout.buildDirectory.dir("servertest-run")
+    doFirst {
+        val d = dir.get().asFile
+        d.mkdirs()
+        File(d, "eula.txt").writeText("eula=true\n")
+        File(d, "server.properties").writeText(
+            "server-port=25856\nonline-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nview-distance=4\n" +
+            "simulation-distance=4\ngenerate-structures=false\nlevel-name=world\nmax-tick-time=-1\n")
+        File(d, "world").deleteRecursively()
+        File(d, "config").deleteRecursively()
+        // baseChance 0 + 0.5 per level: never without Looting, always with Looting II. Deterministic.
+        File(d, "config").mkdirs()
+        File(d, "config/lumendrownedcopper.json").writeText("{\"baseChance\":0,\"lootingBonusPerLevel\":0.5,\"amount\":3}")
+    }
+}
+tasks.matching { it.name == "runServerTest" }.configureEach { dependsOn("prepareServerTest") }
+
 java {
     withSourcesJar()
     sourceCompatibility = JavaVersion.VERSION_25
