@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "drownedcopper",
+  "version": "${version}",
+  "name": "DrownedCopper",
+  "description": "Configurable copper ingot drop chance for drowned (player kills only, with Looting bonus). Server-side only.\n\nReport issues to: https://github.com/LeivurGargiulo/DrownedCopper/issues",
+  "authors": [
+    "LeivurGargiulo"
+  ],
+  "contact": {
+    "homepage": "https://github.com/LeivurGargiulo/DrownedCopper",
+    "sources": "https://github.com/LeivurGargiulo/DrownedCopper",
+    "issues": "https://github.com/LeivurGargiulo/DrownedCopper/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.leivur.drownedcopper.DrownedCopper"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "icon": "assets/drownedcopper/icon.png"
+}

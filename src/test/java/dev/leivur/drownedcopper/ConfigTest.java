@@ -1,0 +1,39 @@
+package dev.leivur.drownedcopper;
+
+import com.google.gson.JsonObject;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class ConfigTest {
+    @Test void defaults() {
+        Config c = Config.parse(null);
+        assertEquals(0.40, c.baseChance, 1e-9);
+        assertEquals(1, c.amount);
+        assertEquals(0.40, c.chanceAt(0), 1e-9);
+        assertEquals(0.45, c.chanceAt(1), 1e-9);
+        assertEquals(0.55, c.chanceAt(3), 1e-9);
+    }
+
+    @Test void clamps() {
+        Config c = Config.parse("{\"baseChance\":5,\"lootingBonusPerLevel\":-1,\"amount\":0}");
+        assertEquals(1.0, c.baseChance);
+        assertEquals(0.0, c.lootingBonusPerLevel);
+        assertEquals(1, c.amount);
+        assertEquals(1.0, c.chanceAt(3));
+    }
+
+    @Test void tableJsonKeepsPlayerKillAndNumbers() {
+        JsonObject t = Config.parse("{\"baseChance\":0.25,\"lootingBonusPerLevel\":0.1,\"amount\":2}").lootTableJson();
+        String s = t.toString();
+        assertTrue(s.contains("minecraft:killed_by_player"));
+        assertTrue(s.contains("\"unenchanted_chance\":0.250000"));
+        assertTrue(s.contains("\"base\":0.350000"));
+        assertTrue(s.contains("\"per_level_above_first\":0.100000"));
+        assertEquals(2, t.getAsJsonArray("pools").size());
+    }
+
+    @Test void malformedThrows() {
+        assertThrows(RuntimeException.class, () -> Config.parse("{baseChance:"));
+    }
+}
