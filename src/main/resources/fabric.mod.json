@@ -3,14 +3,14 @@
   "id": "drownedcopper",
   "version": "${version}",
   "name": "DrownedCopper",
-  "description": "Configurable copper ingot drop chance for drowned (player kills only, with Looting bonus). Server-side only.\n\nReport issues to: https://github.com/LeivurGargiulo/DrownedCopper/issues",
+  "description": "Configurable copper ingot drop chance for drowned (player kills only, with Looting bonus). Server-side only.\n\nReport issues to: https://github.com/lumenmcsmp/DrownedCopper/issues",
   "authors": [
-    "LeivurGargiulo"
+    "LumenMC"
   ],
   "contact": {
-    "homepage": "https://github.com/LeivurGargiulo/DrownedCopper",
-    "sources": "https://github.com/LeivurGargiulo/DrownedCopper",
-    "issues": "https://github.com/LeivurGargiulo/DrownedCopper/issues"
+    "homepage": "https://github.com/lumenmcsmp/DrownedCopper",
+    "sources": "https://github.com/lumenmcsmp/DrownedCopper",
+    "issues": "https://github.com/lumenmcsmp/DrownedCopper/issues"
   },
   "license": "MIT",
   "environment": "*",

@@ -21,4 +21,4 @@ Vanilla is 11% (13% with Looting I, +2% per extra level). The default here is 40
 
 Requires Fabric API, Minecraft 26.3, Java 25.
 
-Report issues: https://github.com/LeivurGargiulo/DrownedCopper/issues
+Report issues: https://github.com/lumenmcsmp/DrownedCopper/issues
