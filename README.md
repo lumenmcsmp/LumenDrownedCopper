@@ -24,4 +24,4 @@ Mod id is now `lumendrownedcopper`. On first start, an existing `config/drownedc
 
 Requires Fabric API, Minecraft 26.3, Java 25.
 
-Report issues: https://github.com/lumenmcsmp/DrownedCopper/issues
+Report issues: https://github.com/lumenmcsmp/LumenDrownedCopper/issues
