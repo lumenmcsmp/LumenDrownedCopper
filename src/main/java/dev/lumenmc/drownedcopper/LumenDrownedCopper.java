@@ -1,4 +1,4 @@
-package dev.leivur.drownedcopper;
+package dev.lumenmc.drownedcopper;
 
 import com.google.gson.JsonElement;
 import com.mojang.brigadier.Command;
@@ -18,15 +18,21 @@ import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
 
-public final class DrownedCopper implements ModInitializer {
-    public static final Logger LOGGER = LoggerFactory.getLogger("drownedcopper");
+public final class LumenDrownedCopper implements ModInitializer {
+    public static final Logger LOGGER = LoggerFactory.getLogger("lumendrownedcopper");
     private static final Identifier DROWNED = Identifier.parse("minecraft:entities/drowned");
     private static Path file;
     private static volatile Config config = new Config();
 
     @Override
     public void onInitialize() {
-        file = FabricLoader.getInstance().getConfigDir().resolve("drownedcopper.json");
+        Path dir = FabricLoader.getInstance().getConfigDir();
+        file = dir.resolve("lumendrownedcopper.json");
+        try {
+            if (Config.migrate(dir.resolve("drownedcopper.json"), file)) LOGGER.info("Copied config/drownedcopper.json to config/lumendrownedcopper.json");
+        } catch (java.io.IOException e) {
+            LOGGER.error("Could not migrate the old config", e);
+        }
         config = Config.load(file, config);
         LOGGER.info("Drowned copper: {}% base, +{}% per Looting level, x{} (enabled={})",
                 config.baseChance * 100, config.lootingBonusPerLevel * 100, config.amount, config.enabled);
@@ -42,14 +48,16 @@ public final class DrownedCopper implements ModInitializer {
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
-                dispatcher.register(Commands.literal("drownedcopper")
+                // "drownedcopper" kept as an alias of the pre-rename command.
+                { for (String name : new String[]{"lumendrownedcopper", "drownedcopper"}) dispatcher.register(Commands.literal(name)
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("reload").executes(ctx -> {
                             config = Config.load(file, config);
                             ctx.getSource().sendSuccess(() -> Component.literal(
-                                    "DrownedCopper: " + config.baseChance * 100 + "% base, +" + config.lootingBonusPerLevel * 100
+                                    "LumenDrownedCopper: " + config.baseChance * 100 + "% base, +" + config.lootingBonusPerLevel * 100
                                             + "% per Looting level. Run /reload to apply."), true);
                             return Command.SINGLE_SUCCESS;
-                        }))));
+                        })));
+                });
     }
 }

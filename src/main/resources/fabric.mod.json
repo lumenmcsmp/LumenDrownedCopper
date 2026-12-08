@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "drownedcopper",
+  "id": "lumendrownedcopper",
   "version": "${version}",
-  "name": "DrownedCopper",
+  "name": "LumenDrownedCopper",
   "description": "Configurable copper ingot drop chance for drowned (player kills only, with Looting bonus). Server-side only.\n\nReport issues to: https://github.com/lumenmcsmp/DrownedCopper/issues",
   "authors": [
     "LumenMC"
@@ -16,7 +16,7 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.leivur.drownedcopper.DrownedCopper"
+      "dev.lumenmc.drownedcopper.LumenDrownedCopper"
     ]
   },
   "depends": {
@@ -25,5 +25,5 @@
     "java": ">=25",
     "fabric-api": "*"
   },
-  "icon": "assets/drownedcopper/icon.png"
+  "icon": "assets/lumendrownedcopper/icon.png"
 }

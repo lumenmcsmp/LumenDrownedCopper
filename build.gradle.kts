@@ -2,9 +2,9 @@ plugins {
     id("net.fabricmc.fabric-loom") version "1.14-SNAPSHOT"
 }
 
-group = "dev.leivur"
+group = "dev.lumenmc"
 version = "${property("mod.version")}+${property("deps.minecraft")}"
-base.archivesName = "drownedcopper"
+base.archivesName = "lumendrownedcopper"
 
 repositories {
     mavenCentral()

@@ -1,4 +1,4 @@
-package dev.leivur.drownedcopper;
+package dev.lumenmc.drownedcopper;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Settings at config/drownedcopper.json. */
+/** Settings at config/lumendrownedcopper.json. */
 public final class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -65,6 +65,14 @@ public final class Config {
         return String.format(java.util.Locale.ROOT, "%.6f", d);
     }
 
+    /** One-time migration from the pre-rename config: copies old to new only if new is missing; never deletes the old one. */
+    public static boolean migrate(Path oldFile, Path newFile) throws IOException {
+        if (Files.exists(newFile) || !Files.exists(oldFile)) return false;
+        Files.createDirectories(newFile.getParent());
+        Files.copy(oldFile, newFile);
+        return true;
+    }
+
     /** Parses JSON; null/blank gives defaults. Throws on malformed JSON. */
     public static Config parse(String json) {
         Config c = json == null || json.isBlank() ? null : GSON.fromJson(json, Config.class);
@@ -82,7 +90,7 @@ public final class Config {
             Files.writeString(file, GSON.toJson(c));
             return c;
         } catch (IOException | RuntimeException e) {
-            DrownedCopper.LOGGER.error("Could not read {}, keeping the previous settings", file, e);
+            LumenDrownedCopper.LOGGER.error("Could not read {}, keeping the previous settings", file, e);
             return fallback;
         }
     }

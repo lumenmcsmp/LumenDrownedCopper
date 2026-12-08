@@ -1,4 +1,4 @@
-package dev.leivur.drownedcopper;
+package dev.lumenmc.drownedcopper;
 
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
@@ -35,5 +35,17 @@ class ConfigTest {
 
     @Test void malformedThrows() {
         assertThrows(RuntimeException.class, () -> Config.parse("{baseChance:"));
+    }
+
+    @Test void migratesOldConfigOnce(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
+        java.nio.file.Path old = dir.resolve("drownedcopper.json"), neu = dir.resolve("lumendrownedcopper.json");
+        assertFalse(Config.migrate(old, neu));
+        java.nio.file.Files.writeString(old, "{\"baseChance\":0.3}");
+        assertTrue(Config.migrate(old, neu));
+        assertEquals("{\"baseChance\":0.3}", java.nio.file.Files.readString(neu));
+        assertTrue(java.nio.file.Files.exists(old));
+        java.nio.file.Files.writeString(neu, "{\"baseChance\":0.9}");
+        assertFalse(Config.migrate(old, neu));
+        assertEquals("{\"baseChance\":0.9}", java.nio.file.Files.readString(neu));
     }
 }
