@@ -1,0 +1,6 @@
+{
+  "modmenu.nameTranslation.lumendrownedcopper": "Lumen Drowned Copper",
+  "modmenu.descriptionTranslation.lumendrownedcopper": "Configurable copper ingot drop chance for drowned (player kills only, with Looting bonus). Server-side only.",
+  "lumendrownedcopper.reload.failed": "LumenDrownedCopper: could not read the config (see log), keeping the previous settings",
+  "lumendrownedcopper.reload.ok": "LumenDrownedCopper: %1$s%% base, +%2$s%% per Looting level. Run /reload to apply."
+}

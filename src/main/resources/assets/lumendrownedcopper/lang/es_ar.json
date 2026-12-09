@@ -1,0 +1,6 @@
+{
+  "modmenu.nameTranslation.lumendrownedcopper": "Lumen Drowned Copper",
+  "modmenu.descriptionTranslation.lumendrownedcopper": "Probabilidad configurable de que los ahogados suelten lingotes de cobre (solo si los mata un jugador, con bonus de Botín). Solo servidor.",
+  "lumendrownedcopper.reload.failed": "LumenDrownedCopper: no se pudo leer la configuración (mirá el log), quedan los ajustes anteriores",
+  "lumendrownedcopper.reload.ok": "LumenDrownedCopper: %1$s%% base, +%2$s%% por nivel de Botín. Corré /reload para aplicarlo."
+}

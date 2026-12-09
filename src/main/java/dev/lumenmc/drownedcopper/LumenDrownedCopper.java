@@ -9,7 +9,6 @@ import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -55,13 +54,11 @@ public final class LumenDrownedCopper implements ModInitializer {
                             Config previous = config;
                             config = Config.load(file, previous);
                             if (config == previous) {
-                                ctx.getSource().sendFailure(Component.literal(
-                                        "LumenDrownedCopper: could not read the config (see log), keeping the previous settings"));
+                                ctx.getSource().sendFailure(Lang.msg(ctx.getSource(), "lumendrownedcopper.reload.failed"));
                                 return 0;
                             }
-                            ctx.getSource().sendSuccess(() -> Component.literal(
-                                    "LumenDrownedCopper: " + config.baseChance * 100 + "% base, +" + config.lootingBonusPerLevel * 100
-                                            + "% per Looting level. Run /reload to apply."), true);
+                            ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), "lumendrownedcopper.reload.ok",
+                                    config.baseChance * 100, config.lootingBonusPerLevel * 100), true);
                             return Command.SINGLE_SUCCESS;
                         })));
                 });
