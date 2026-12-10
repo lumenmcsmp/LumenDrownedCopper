@@ -48,7 +48,7 @@ public final class LumenDrownedCopper implements ModInitializer {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
                 // "drownedcopper" kept as an alias of the pre-rename command.
-                { for (String name : new String[]{"lumendrownedcopper", "drownedcopper"}) dispatcher.register(Commands.literal(name)
+                { for (String name : new String[]{"lumendrownedcopper"}) dispatcher.register(Commands.literal(name)
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("reload").executes(ctx -> {
                             Config previous = config;

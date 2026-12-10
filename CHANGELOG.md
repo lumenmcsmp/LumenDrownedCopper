@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
+
 ## 1.1.2
 - Command messages in Spanish for es_* clients (resolved on the server) and es_ar mod description.
 
