@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 - Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
 
 ## 1.1.2
