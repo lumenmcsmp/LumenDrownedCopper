@@ -126,7 +126,7 @@ public class ServerTest implements ModInitializer {
             check(!runs(server, nobody, name + " reload"), "non-op: " + name + " reload refused");
         }
         Files.writeString(config, "{baseChance:");
-        check(!runs(server, op, "lumendrownedcopper reload"), "broken config: reload reports failure");
+        check(!runs(server, op, "lumen drowned reload"), "broken config: reload reports failure");
         check(Files.readString(config).equals("{baseChance:"), "broken config left untouched");
     }
 }

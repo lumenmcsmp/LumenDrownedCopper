@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0
+- Commands: everything the mod offers now hangs from the single `/lumen` root (see the table in LumenMC `docs/COMANDOS.md`). The old `/lumen*` roots are gone, with no aliases.
+
 ## 1.2.0
 - Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
 

@@ -47,8 +47,7 @@ public final class LumenDrownedCopper implements ModInitializer {
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
-                // "drownedcopper" kept as an alias of the pre-rename command.
-                { for (String name : new String[]{"lumendrownedcopper"}) dispatcher.register(Commands.literal(name)
+                dispatcher.register(Commands.literal("lumen").then(Commands.literal("drowned")
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("reload").executes(ctx -> {
                             Config previous = config;
@@ -60,7 +59,6 @@ public final class LumenDrownedCopper implements ModInitializer {
                             ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), "lumendrownedcopper.reload.ok",
                                     config.baseChance * 100, config.lootingBonusPerLevel * 100), true);
                             return Command.SINGLE_SUCCESS;
-                        })));
-                });
+                        }))));
     }
 }
